@@ -1,0 +1,5 @@
+AGENT_PORT = 9000
+
+VM_AGENT_BASE_URL = "http://192.168.0.116:9000"
+
+
