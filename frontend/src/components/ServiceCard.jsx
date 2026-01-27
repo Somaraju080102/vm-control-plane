@@ -1,3 +1,4 @@
+
 export default function ServiceCard({ name, status, onStart, onStop }) {
   const isRunning = status === "active";
 

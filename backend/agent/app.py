@@ -15,8 +15,11 @@ def service_action(name, action):
 
     if action not in ALLOWED_SERVICES[name]:
         return {"error": "action not allowed"}, 403
-
+    
+    print("Executing service command:", name, action)
     result = run_service_cmd(name, action)
+    print(result);
+
     return {
         "service": name,
         "action": action,
@@ -25,6 +28,7 @@ def service_action(name, action):
 
 @app.route("/services/<name>/status", methods=["GET"])
 def service_status(name):
+    print("Checking status for service:", name)
     if name not in ALLOWED_SERVICES:
         return {"error": "service not allowed"}, 403
 

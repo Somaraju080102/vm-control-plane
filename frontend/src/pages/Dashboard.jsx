@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import {
-    getServices,
-    getStatus,
-    startService,
-    stopService
+  getServices,
+  getStatus,
+  startService,
+  stopService
 } from "../api/services";
 import ServiceCard from "../components/ServiceCard";
 
@@ -13,25 +13,29 @@ export default function Dashboard() {
   const [services, setServices] = useState([]);
   const [statusMap, setStatusMap] = useState({});
 
-  useEffect(() => {
-    async function load() {
-      const svc = await getServices();
+useEffect(() => {
+  async function load() {
+    const svcObj = await getServices();
+    const svcNames = Object.keys(svcObj);
+    setServices(svcNames);
 
-      console.log("Fetched services:", svc);
-      setServices(Object.keys(svc));
-
-      for (let name of Object.keys(svc)) {
-        const res = await getStatus(name);
-        setStatusMap(prev => ({ ...prev, [name]: res.status }));
-      }
+    const statusResult = {};
+    for (const name of svcNames) {
+      statusResult[name] = await getStatus(name);
     }
-    load();
-  }, []);
+    setStatusMap(statusResult);
+  }
 
-  const refreshStatus = async (name) => {
-    const res = await getStatus(name);
-    setStatusMap(prev => ({ ...prev, [name]: res.status }));
-  };
+  load();
+}, []);
+
+const refreshStatus = async (name) => {
+  const status = await getStatus(name);
+  setStatusMap(prev => ({
+    ...prev,
+    [name]: status
+  }));
+};
 
   return (
     <div style={{ padding: 20 }}>
